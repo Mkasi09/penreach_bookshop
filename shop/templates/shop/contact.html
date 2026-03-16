@@ -1,0 +1,307 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Contact Us - Penreach Book Store{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'shop:home' %}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Contact</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold mb-4">Get in Touch</h1>
+            <p class="lead text-muted">We're here to help with all your book needs</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Contact Form -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4">Send us a Message</h3>
+                    
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" id="contactForm">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" required 
+                                   placeholder="Enter your full name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" name="email" required 
+                                   placeholder="your.email@example.com">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <select class="form-select" id="subject" name="subject" required>
+                                <option value="">Select a subject...</option>
+                                <option value="Order Inquiry">Order Inquiry</option>
+                                <option value="Book Request">Book Request</option>
+                                <option value="Technical Support">Technical Support</option>
+                                <option value="Payment Issue">Payment Issue</option>
+                                <option value="General Question">General Question</option>
+                                <option value="Feedback">Feedback</option>
+                                <option value="Partnership">Partnership Opportunity</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required 
+                                      placeholder="Tell us more about your inquiry..."></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4">Contact Information</h3>
+                    
+                    <div class="contact-info mb-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="fas fa-map-marker-alt text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Physical Address</h5>
+                                <p class="text-muted mb-0">
+                                    Penreach Book Store<br>
+                                    123 Education Lane<br>
+                                    Mbombela, Mpumalanga<br>
+                                    South Africa, 1200
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="fas fa-phone text-success"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Phone Numbers</h5>
+                                <p class="text-muted mb-1">
+                                    <strong>Main:</strong> +27 12 345 6789
+                                </p>
+                                <p class="text-muted mb-0">
+                                    <strong>Orders:</strong> +27 12 345 6790
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="bg-info bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="fas fa-envelope text-info"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Email Addresses</h5>
+                                <p class="text-muted mb-1">
+                                    <strong>General:</strong> info@penreach.org.za
+                                </p>
+                                <p class="text-muted mb-1">
+                                    <strong>Orders:</strong> orders@penreach.org.za
+                                </p>
+                                <p class="text-muted mb-0">
+                                    <strong>Support:</strong> support@penreach.org.za
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start">
+                            <div class="bg-warning bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="fas fa-clock text-warning"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Business Hours</h5>
+                                <p class="text-muted mb-1">
+                                    <strong>Monday - Friday:</strong> 8:00 AM - 5:00 PM
+                                </p>
+                                <p class="text-muted mb-1">
+                                    <strong>Saturday:</strong> 9:00 AM - 1:00 PM
+                                </p>
+                                <p class="text-muted mb-0">
+                                    <strong>Sunday:</strong> Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="border-top pt-4">
+                        <h5 class="mb-3">Follow Us</h5>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="btn btn-outline-primary btn-sm">
+                                <i class="fab fa-facebook-f me-1"></i> Facebook
+                            </a>
+                            <a href="#" class="btn btn-outline-info btn-sm">
+                                <i class="fab fa-twitter me-1"></i> Twitter
+                            </a>
+                            <a href="#" class="btn btn-outline-danger btn-sm">
+                                <i class="fab fa-instagram me-1"></i> Instagram
+                            </a>
+                            <a href="#" class="btn btn-outline-success btn-sm">
+                                <i class="fab fa-whatsapp me-1"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4">Frequently Asked Questions</h3>
+                    
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq1" aria-expanded="true">
+                                    How do I place an order?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" 
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Browse our collection, add books to your cart, and proceed to checkout. 
+                                    We accept EFT payments and will send you banking details via email after you place your order.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq2">
+                                    What payment methods do you accept?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" 
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We currently accept EFT (Electronic Funds Transfer) payments. 
+                                    After placing your order, you'll receive an email with our banking details and payment instructions.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq3">
+                                    How long does delivery take?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" 
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Standard delivery takes 3-5 working days after payment confirmation. 
+                                    We'll send you a tracking number once your order has been dispatched.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq4">
+                                    Can I return or exchange books?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" 
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, you can return books within 7 days of delivery if they're in their original condition. 
+                                    Please contact our support team to initiate a return or exchange.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq5">
+                                    Do you offer bulk discounts for schools?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" 
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, we offer special pricing for bulk orders from schools and educational institutions. 
+                                    Please contact us at orders@penreach.org.za for a custom quote.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Form validation
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value.trim();
+            
+            // Basic validation
+            if (!name || !email || !subject || !message) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+                return false;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                e.preventDefault();
+                alert('Please enter a valid email address.');
+                return false;
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

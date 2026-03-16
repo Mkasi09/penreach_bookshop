@@ -1,0 +1,256 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}About Us - Penreach Book Store{% endblock %}
+
+{% block content %}
+{% load static %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'shop:home' %}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold mb-4">About Penreach Book Store</h1>
+            <p class="lead text-muted">Empowering Education Through Accessible Literature</p>
+        </div>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                            <i class="fas fa-bullseye text-primary fs-4"></i>
+                        </div>
+                        <h3 class="card-title mb-0">Our Mission</h3>
+                    </div>
+                    <p class="card-text">
+                        At Penreach Book Store, we believe that education is the cornerstone of personal and community
+                        development.
+                        Our mission is to provide affordable, high-quality academic and literary resources to students,
+                        educators,
+                        and book lovers across South Africa and beyond.
+                    </p>
+                    <p class="card-text">
+                        We strive to make learning accessible by curating a comprehensive collection of books that
+                        support
+                        educational excellence, foster critical thinking, and inspire a lifelong love for reading.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                            <i class="fas fa-eye text-success fs-4"></i>
+                        </div>
+                        <h3 class="card-title mb-0">Our Vision</h3>
+                    </div>
+                    <p class="card-text">
+                        We envision a future where every individual has access to the knowledge and stories they need to
+                        reach their full potential. Through our platform, we aim to bridge the gap between quality
+                        literature
+                        and eager readers, regardless of their geographical location or economic circumstances.
+                    </p>
+                    <p class="card-text">
+                        Penreach Book Store aspires to be more than just a bookstore – we want to be a catalyst for
+                        educational transformation and a hub for literary discovery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Values Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Our Core Values</h2>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body p-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
+                        <i class="fas fa-graduation-cap text-warning fs-4"></i>
+                    </div>
+                    <h4 class="card-title">Educational Excellence</h4>
+                    <p class="card-text">
+                        We prioritize academic rigor and educational value in every book we offer, ensuring that our
+                        collection meets the highest standards of learning and intellectual development.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body p-4">
+                    <div class="bg-info bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
+                        <i class="fas fa-handshake text-info fs-4"></i>
+                    </div>
+                    <h4 class="card-title">Community Focus</h4>
+                    <p class="card-text">
+                        We are committed to serving our local communities and supporting educational initiatives that
+                        make a real difference in people's lives through the power of books and knowledge.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body p-4">
+                    <div class="bg-danger bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
+                        <i class="fas fa-heart text-danger fs-4"></i>
+                    </div>
+                    <h4 class="card-title">Passion for Reading</h4>
+                    <p class="card-text">
+                        We share a deep love for literature and believe in the transformative power of stories to
+                        inspire, educate, and connect people across cultures and generations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="card-title mb-4">Our Story</h2>
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <p class="card-text">
+                                Penreach Book Store was founded as part of the broader Penreach initiative, a non-profit
+                                organization dedicated to improving educational outcomes in South Africa. Recognizing
+                                the
+                                critical role that access to quality literature plays in academic success, we
+                                established
+                                our bookstore to serve the specific needs of students, teachers, and educational
+                                institutions.
+                            </p>
+                            <p class="card-text">
+                                Since our inception, we have grown from a small local initiative to a comprehensive
+                                online
+                                platform serving thousands of customers across the country. Our commitment to
+                                educational
+                                excellence and community service remains at the heart of everything we do.
+                            </p>
+                            <p class="card-text">
+                                Today, Penreach Book Store stands as a testament to what can be achieved when passion
+                                for
+                                literature meets dedication to educational transformation. We continue to expand our
+                                collection,
+                                improve our services, and find new ways to make books more accessible to everyone who
+                                needs them.
+                            </p>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="text-center">
+                                <img src="{% static 'shop/images/Penreach2.png' %}" alt="Penreach Logo"
+                                    class="img-fluid mb-3" style="max-height: 200px;">
+                                <div class="bg-light p-3 rounded">
+                                    <h5>Key Milestones</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Founded as part
+                                            of Penreach Initiative</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Launched online
+                                            platform</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Expanded to serve
+                                            nationwide</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Thousands of books delivered
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Meet Our Team</h2>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
+                        <i class="fas fa-user-tie text-primary fs-2"></i>
+                    </div>
+                    <h5 class="card-title">Dedicated Professionals</h5>
+                    <p class="card-text">
+                        Our team consists of passionate educators, literature enthusiasts, and customer service
+                        professionals committed to helping you find the perfect books for your needs.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="bg-success bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
+                        <i class="fas fa-users text-success fs-2"></i>
+                    </div>
+                    <h5 class="card-title">Community Focused</h5>
+                    <p class="card-text">
+                        We work closely with schools, libraries, and community organizations to ensure that our
+                        collection meets the diverse needs of our educational community.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="bg-warning bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
+                        <i class="fas fa-book-open text-warning fs-2"></i>
+                    </div>
+                    <h5 class="card-title">Literary Experts</h5>
+                    <p class="card-text">
+                        Our team includes subject matter experts who carefully curate our collection to ensure
+                        quality, relevance, and educational value in every book we offer.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 bg-primary bg-opacity-10 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <h3 class="card-title mb-3">Join Our Educational Journey</h3>
+                    <p class="card-text mb-4">
+                        Whether you're a student looking for textbooks, a teacher seeking classroom resources,
+                        or a book lover exploring new literary horizons, we're here to support your educational journey.
+                    </p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'shop:books' %}" class="btn btn-primary">
+                            <i class="fas fa-book me-2"></i>Browse Our Collection
+                        </a>
+                        <a href="{% url 'shop:contact' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>Get in Touch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

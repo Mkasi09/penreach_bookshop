@@ -1,0 +1,30 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ book.title }} | Penreach Book Shop{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        {% if book.image %}
+        <img src="{{ book.image.url }}" class="img-fluid rounded" alt="{{ book.title }}">
+        {% else %}
+        <div class="placeholder bg-secondary rounded" style="height:300px; display:flex; align-items:center; justify-content:center;">
+            <span class="text-white">No Image</span>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-md-8">
+        <h1>{{ book.title }}</h1>
+        <p class="text-muted">by {{ book.author }}</p>
+        <p><strong>Category:</strong> {{ book.category.name }}</p>
+        <p><strong>Price:</strong> ${{ book.price }}</p>
+        <p>{{ book.description|linebreaksbr }}</p>
+        <form method="post" action="{% url 'shop:add_to_cart' book.id %}">
+            {% csrf_token %}
+            <button class="btn btn-primary mt-3">Add to Cart</button>
+        </form>
+    </div>
+</div>
+
+<a href="{% url 'shop:books' %}" class="btn btn-outline-secondary">← Back to catalog</a>
+{% endblock %}
