@@ -1,0 +1,415 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+{% load static %}
+<!-- ENHANCED HERO SECTION -->
+<section class="hero-section text-center py-5 mb-5 position-relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="hero-bg-animation">
+        <div class="floating-book book-1">
+            <i class="fas fa-book"></i>
+        </div>
+        <div class="floating-book book-2">
+            <i class="fas fa-book-open"></i>
+        </div>
+        <div class="floating-book book-3">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+    </div>
+
+    <div class="container position-relative z-2">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Logo with enhanced animation -->
+                <div class="logo-wrapper mb-4 animate-slide-down">
+                    <img src="{% static 'shop/images/penreach-books-logo.png' %}" alt="Penreach Logo" height="200"
+                        class="hero-logo animate-pulse-slow">
+                </div>
+
+                <!-- Main Heading -->
+                <div class="hero-content animate-slide-up">
+                    <h1 class="display-3 fw-bold mb-4 text-gradient">
+                        Discover Your Next Great Read
+                    </h1>
+                    <p class="lead mb-4 fs-4 text-secondary">
+                        Curated collection of academic excellence and captivating fiction<br>
+                        <span class="highlight">Supporting education through quality literature</span>
+                    </p>
+
+                    <!-- Enhanced CTA Buttons -->
+                    <div class="hero-buttons d-flex flex-wrap gap-3 justify-content-center animate-bounce-in">
+                        <a href="{% url 'shop:books' %}" class="btn btn-primary btn-lg px-5 py-3">
+                            <i class="fas fa-book-open me-2"></i>Browse Books
+                        </a>
+                        <a href="#featured-books" class="btn btn-outline-primary btn-lg px-5 py-3">
+                            <i class="fas fa-star me-2"></i>Featured Titles
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="trust-indicators mt-5 animate-fade-in">
+                        <div class="row g-4">
+                            <div class="col-md-3 col-6">
+                                <div class="stat-item">
+                                    <i class="fas fa-book text-primary fs-2 mb-2"></i>
+                                    <div class="stat-number">1000+</div>
+                                    <div class="stat-label">Books</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-item">
+                                    <i class="fas fa-users text-primary fs-2 mb-2"></i>
+                                    <div class="stat-number">5000+</div>
+                                    <div class="stat-label">Readers</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-item">
+                                    <i class="fas fa-award text-primary fs-2 mb-2"></i>
+                                    <div class="stat-number">25+</div>
+                                    <div class="stat-label">Awards</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-item">
+                                    <i class="fas fa-shipping-fast text-primary fs-2 mb-2"></i>
+                                    <div class="stat-number">Fast</div>
+                                    <div class="stat-label">Delivery</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ENHANCED CATEGORY NAVIGATION -->
+<section class="category-section mb-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="section-title">Explore Categories</h2>
+            <p class="text-muted">Find books that match your interests</p>
+        </div>
+
+        <div class="categories-grid">
+            <a href="{% url 'shop:books' %}?category=academic" class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Academic</h3>
+                <p>Textbooks & Research</p>
+            </a>
+            <a href="{% url 'shop:books' %}?category=fiction" class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Fiction</h3>
+                <p>Novels & Stories</p>
+            </a>
+            <a href="{% url 'shop:books' %}?category=reference" class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-bookmark"></i>
+                </div>
+                <h3>Reference</h3>
+                <p>Guides & Manuals</p>
+            </a>
+            <a href="{% url 'shop:books' %}?category=children" class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-child"></i>
+                </div>
+                <h3>Children</h3>
+                <p>Kids & Young Adults</p>
+            </a>
+            <a href="{% url 'shop:books' %}?category=bestsellers" class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Bestsellers</h3>
+                <p>Popular Titles</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ENHANCED FEATURED BOOKS -->
+<section id="featured-books" class="featured-books-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Featured Books</h2>
+            <p class="text-muted">Handpicked titles from our collection</p>
+        </div>
+
+        <div class="carousel-container">
+            <button class="carousel-arrow prev-arrow" aria-label="Previous books">
+                <span>&#10094;</span>
+            </button>
+            <button class="carousel-arrow next-arrow" aria-label="Next books">
+                <span>&#10095;</span>
+            </button>
+
+            <div class="carousel-wrapper">
+                <div id="demo-books" class="carousel-track">
+                    {% for book in books %}
+                    <div class="carousel-slide portrait">
+                        <a href="{% url 'shop:book_detail' book.id %}" class="book-link">
+                            {% if book.image %}
+                            <img src="{{ book.image.url }}" alt="{{ book.title }}" class="book-image">
+                            {% else %}
+                            <div class="book-cover-placeholder">
+                                <span>No Image</span>
+                            </div>
+                            {% endif %}
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="carousel-indicators" id="carousel-indicators"></div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section class="testimonials-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">What Our Readers Say</h2>
+            <p class="text-muted">Real experiences from our community</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left text-primary mb-3"></i>
+                        <p>"Excellent collection of academic books. Fast delivery and great customer service!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <strong>Sarah Johnson</strong>
+                        <span>University Student</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left text-primary mb-3"></i>
+                        <p>"Found rare reference books here that I couldn't find anywhere else. Highly recommended!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <strong>Dr. Michael Chen</strong>
+                        <span>Researcher</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left text-primary mb-3"></i>
+                        <p>"Great selection of children's books. My kids love the collection and prices are reasonable."
+                        </p>
+                    </div>
+                    <div class="testimonial-author">
+                        <strong>Emma Wilson</strong>
+                        <span>Parent</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>// Carousel functionality
+    // Simplified version - pure right-to-left endless loop
+    document.addEventListener('DOMContentLoaded', function () {
+        const track = document.querySelector('.carousel-track');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const prevButton = document.querySelector('.prev-arrow');
+        const nextButton = document.querySelector('.next-arrow');
+        const indicatorsContainer = document.getElementById('carousel-indicators');
+
+        // Configuration
+        const slidesPerView = 4;
+        const AUTO_SLIDE_INTERVAL = 4000; // 4 seconds
+        const TRANSITION_DURATION = 800; // 0.8 seconds
+
+        const totalSlides = slides.length;
+        const totalGroups = Math.ceil(totalSlides / slidesPerView);
+
+        // Generate indicators dynamically
+        for (let i = 0; i < totalGroups; i++) {
+            const indicator = document.createElement('button');
+            indicator.className = 'indicator' + (i === 0 ? ' active' : '');
+            indicator.setAttribute('data-index', i);
+            indicatorsContainer.appendChild(indicator);
+        }
+
+        const indicators = document.querySelectorAll('.indicator');
+
+        // Create infinite loop by duplicating the entire set
+        // Clone all slides and append to end
+        slides.forEach(slide => {
+            const clone = slide.cloneNode(true);
+            track.appendChild(clone);
+        });
+
+        // Clone all slides again and prepend to beginning
+        for (let i = totalSlides - 1; i >= 0; i--) {
+            const clone = slides[i].cloneNode(true);
+            track.insertBefore(clone, track.firstChild);
+        }
+
+        const allSlides = document.querySelectorAll('.carousel-slide');
+        const slideWidth = allSlides[0].offsetWidth + 20;
+
+        // Start at the beginning of original slides (after prepended clones)
+        let currentPosition = totalSlides;
+        let currentGroup = 0;
+
+        track.style.transform = `translateX(-${currentPosition * slideWidth}px)`;
+
+        // Move right to left
+        function moveNext() {
+            currentPosition++;
+            currentGroup = (currentGroup + 1) % totalGroups;
+
+            track.classList.add('slide-transition');
+            track.style.transform = `translateX(-${currentPosition * slideWidth}px)`;
+
+            // If we're about to run out of clones, reset position
+            if (currentPosition >= totalSlides * 2) {
+                setTimeout(() => {
+                    track.classList.remove('slide-transition');
+                    currentPosition = totalSlides;
+                    track.style.transform = `translateX(-${currentPosition * slideWidth}px)`;
+                    void track.offsetWidth;
+                    track.classList.add('slide-transition');
+                }, TRANSITION_DURATION);
+            }
+
+            updateIndicators(currentGroup);
+        }
+
+        // Manual previous (left to right)
+        function movePrev() {
+            currentPosition--;
+            currentGroup = (currentGroup - 1 + totalGroups) % totalGroups;
+
+            track.classList.add('slide-transition');
+            track.style.transform = `translateX(-${currentPosition * slideWidth}px)`;
+
+            // If we're about to run out of prepended clones, reset position
+            if (currentPosition < totalSlides) {
+                setTimeout(() => {
+                    track.classList.remove('slide-transition');
+                    currentPosition = totalSlides * 2 - slidesPerView;
+                    track.style.transform = `translateX(-${currentPosition * slideWidth}px)`;
+                    void track.offsetWidth;
+                    track.classList.add('slide-transition');
+                }, TRANSITION_DURATION);
+            }
+
+            updateIndicators(currentGroup);
+        }
+
+        function updateIndicators(groupIndex) {
+            indicators.forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === groupIndex);
+            });
+        }
+
+        function goToGroup(groupIndex) {
+            const diff = groupIndex - currentGroup;
+            if (diff > 0) {
+                for (let i = 0; i < diff; i++) {
+                    setTimeout(moveNext, i * 100);
+                }
+            } else if (diff < 0) {
+                for (let i = 0; i < Math.abs(diff); i++) {
+                    setTimeout(movePrev, i * 100);
+                }
+            }
+        }
+
+        // Auto-slide
+        let autoSlideInterval;
+
+        function startAutoSlide() {
+            stopAutoSlide();
+            autoSlideInterval = setInterval(moveNext, AUTO_SLIDE_INTERVAL);
+        }
+
+        function stopAutoSlide() {
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+        }
+
+        // Event listeners
+        nextButton.addEventListener('click', () => {
+            moveNext();
+            stopAutoSlide();
+            startAutoSlide();
+        });
+
+        prevButton.addEventListener('click', () => {
+            movePrev();
+            stopAutoSlide();
+            startAutoSlide();
+        });
+
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                goToGroup(index);
+                stopAutoSlide();
+                startAutoSlide();
+            });
+        });
+
+        const container = document.querySelector('.carousel-container');
+        container.addEventListener('mouseenter', stopAutoSlide);
+        container.addEventListener('mouseleave', startAutoSlide);
+
+        track.classList.add('slide-transition');
+        startAutoSlide();
+    });
+</script>
+
+<!-- Carousel Navigation Arrows -->
+<button class="carousel-arrow prev-arrow" aria-label="Previous books">
+    <span>&#10094;</span>
+</button>
+
+<button class="carousel-arrow next-arrow" aria-label="Next books">
+    <span>&#10095;</span>
+</button>
+
+<!-- Carousel Wrapper -->
+<div class="carousel-wrapper">
+    <div id="demo-books" class="carousel-track">
+        {% for book in books %}
+        <!-- Book {{ forloop.counter }} -->
+        <div class="carousel-slide portrait">
+            <a href="{% url 'shop:book_detail' book.id %}" class="book-link">
+                {% if book.image %}
+                <img src="{{ book.image.url }}" alt="{{ book.title }}" class="book-image">
+                {% else %}
+                <div class="book-cover-placeholder">
+                    <span>No Image</span>
+                </div>
+                {% endif %}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Carousel Indicators -->
+<div class="carousel-indicators" id="carousel-indicators">
+    <!-- Indicators will be generated dynamically -->
+</div>
+</div>
+</div>
+
+{% endblock %}
